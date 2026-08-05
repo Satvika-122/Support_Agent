@@ -37,27 +37,6 @@ The assignment goal is to build an agentic customer support system that:
 - Comprehensive unit, API, frontend, integration, and acceptance tests.
 
 ## System Architecture
-
-```mermaid
-flowchart TD
-    User["User"] --> Transport["CLI / FastAPI / Streamlit / HTML Frontend"]
-    Transport --> Runtime["AgentRuntime"]
-    Runtime --> Planner["Planner"]
-    Planner --> Registry["ToolRegistry"]
-    Registry --> Tools["Tools"]
-    Tools --> OrdersRepo["OrdersRepository"]
-    Tools --> PolicyRetriever["Retriever"]
-    Tools --> Rules["BusinessRulesEngine"]
-    OrdersRepo --> OrdersData["Validated OrdersData"]
-    PolicyRetriever --> PolicyRepo["PolicyRepository"]
-    PolicyRepo --> PolicyData["Validated PolicyData"]
-    Rules --> Result["EligibilityResult"]
-    Planner --> Execution["ExecutionResult"]
-    Execution --> ResponseGen["ResponseGenerator"]
-    ResponseGen --> PromptBuilder["PromptBuilder"]
-    PromptBuilder --> HF["Hugging Face LLM"]
-    ResponseGen --> AssistantResponse["AssistantResponse"]
-```
 ```mermaid
 flowchart TD
     User["User"] --> Transport["CLI / FastAPI / Streamlit / HTML Frontend"]
