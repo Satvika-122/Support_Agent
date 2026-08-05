@@ -1,0 +1,23 @@
+services:
+  trendly-support-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: trendly-support-agent:local
+    ports:
+      - "8000:8000"
+    environment:
+      HUGGINGFACE_API_TOKEN: ${HUGGINGFACE_API_TOKEN:-}
+      HUGGINGFACE_LLM_MODEL: ${HUGGINGFACE_LLM_MODEL:-}
+      TRENDLY_ORDERS_PATH: /app/data/orders.json
+      TRENDLY_POLICY_PATH: /app/data/trendly_policy.md
+      TRENDLY_LOG_LEVEL: ${TRENDLY_LOG_LEVEL:-INFO}
+      HF_HOME: /hf-cache
+      HUGGINGFACE_HUB_CACHE: /hf-cache/hub
+      HUGGINGFACE_EMBEDDING_OFFLINE: ${HUGGINGFACE_EMBEDDING_OFFLINE:-false}
+    volumes:
+      - hf-cache:/hf-cache
+    restart: unless-stopped
+
+volumes:
+  hf-cache:

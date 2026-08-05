@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trendly Support Agent</title>
+    <link rel="stylesheet" href="/frontend/style.css" />
+  </head>
+  <body>
+    <main class="chat-shell" aria-label="Trendly support chat">
+      <header class="chat-header">
+        <div>
+          <h1>Trendly Support Agent</h1>
+          <p>Customer support assistant</p>
+        </div>
+        <button id="clearChat" class="clear-button" type="button">Clear</button>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <div id="typingIndicator" class="typing-indicator" hidden>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <form id="chatForm" class="composer">
+        <label class="sr-only" for="messageInput">Message</label>
+        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Ask about an order or policy"></textarea>
+        <button id="sendButton" type="submit">
+          <span class="button-text">Send</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </main>
+
+    <script src="/frontend/script.js"></script>
+  </body>
+</html>
