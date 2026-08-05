@@ -37,32 +37,43 @@ The assignment goal is to build an agentic customer support system that:
 - Comprehensive unit, API, frontend, integration, and acceptance tests.
 
 ## System Architecture
-```mermaid
-flowchart TD
-    User["User"] --> Transport["CLI / FastAPI / Streamlit / HTML Frontend"]
-    Transport --> Runtime["AgentRuntime"]
-    Runtime --> Planner["Planner"]
-    Planner --> Registry["ToolRegistry"]
-    Registry --> Tools["Tools"]
-    Tools --> OrdersRepo["OrdersRepository"]
-    Tools --> Retriever["Retriever"]
-    Tools --> Rules["BusinessRulesEngine"]
-    OrdersRepo --> OrdersData["OrdersData"]
-    Retriever --> PolicyRepo["PolicyRepository"]
-    PolicyRepo --> PolicyData["PolicyData"]
-    Rules --> Eligibility["EligibilityResult"]
-    Tools --> ToolResults["ToolResult objects"]
-    ToolResults --> Validator["ToolResultValidator"]
-    Validator --> Execution["ExecutionResult"]
-    Execution --> ResponseGen["ResponseGenerator"]
-    ResponseGen --> PromptBuilder["PromptBuilder"]
-    PromptBuilder --> HF["Hugging Face"]
-    HF --> Assistant["AssistantResponse"]
-    ResponseGen --> Assistant
-    Assistant --> Runtime
-    Runtime --> API
-    API --> FE
-```
+User
+        │
+        ▼
+Streamlit / HTML / CLI / FastAPI
+        │
+        ▼
+Agent Runtime
+        │
+        ▼
+Planner
+        │
+        ▼
+Tool Registry
+        │
+ ┌──────┼──────────┐
+ │      │          │
+ ▼      ▼          ▼
+Repository   Retriever   Business Rules
+ │          │            │
+orders.json policy.md    Eligibility
+ └──────┬───────────────┘
+        ▼
+Tool Results
+        ▼
+Validator
+        ▼
+Execution Result
+        ▼
+Prompt Builder
+        ▼
+Hugging Face LLM
+        ▼
+Response Generator
+        ▼
+Assistant Response
+        ▼
+User
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed diagrams.
 
