@@ -37,43 +37,59 @@ The assignment goal is to build an agentic customer support system that:
 - Comprehensive unit, API, frontend, integration, and acceptance tests.
 
 ## System Architecture
-User
-        │
-        ▼
-Streamlit / HTML / CLI / FastAPI
-        │
-        ▼
-Agent Runtime
-        │
-        ▼
-Planner
-        │
-        ▼
-Tool Registry
-        │
- ┌──────┼──────────┐
- │      │          │
- ▼      ▼          ▼
-Repository   Retriever   Business Rules
- │          │            │
-orders.json policy.md    Eligibility
- └──────┬───────────────┘
-        ▼
-Tool Results
-        ▼
-Validator
-        ▼
-Execution Result
-        ▼
-Prompt Builder
-        ▼
-Hugging Face LLM
-        ▼
-Response Generator
-        ▼
-Assistant Response
-        ▼
-User
+## System Architecture
+
+```mermaid
+flowchart LR
+
+    U[User]
+
+    UI[Streamlit / HTML Frontend]
+
+    AR[Agent Runtime]
+
+    P[Planner]
+
+    TR[Tool Registry]
+
+    OR[Orders Repository]
+    RAG[Retriever]
+    BR[Business Rules Engine]
+
+    O[(orders.json)]
+    PD[(trendly_policy.md)]
+
+    ER[Execution Result]
+
+    PB[Prompt Builder]
+
+    LLM[Hugging Face LLM]
+
+    RESP[Assistant Response]
+
+    U --> UI
+    UI --> AR
+    AR --> P
+    P --> TR
+
+    TR --> OR
+    TR --> RAG
+    TR --> BR
+
+    OR --> O
+    RAG --> PD
+
+    OR --> ER
+    RAG --> ER
+    BR --> ER
+
+    ER --> PB
+    PB --> LLM
+    LLM --> RESP
+
+    RESP --> UI
+    UI --> U
+```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed diagrams.
 
